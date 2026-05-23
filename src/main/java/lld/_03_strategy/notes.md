@@ -4,7 +4,7 @@
 
 ## Definition
 
-The Strategy pattern defines a **family of algorithms**, encapsulates each in its own class, and makes them **interchangeable at runtime**. The client holds a reference to the abstract strategy and delegates the work to whichever concrete implementation is plugged in.
+The Strategy Pattern is a design pattern that allows a class to select an algorithm at runtime by delegating its execution to a separate strategy class.
 
 ## Problems it solves
 
@@ -55,9 +55,3 @@ It is essentially the **runtime, composition-based** answer to the same problem 
 | **Template Method** | Inheritance-based: parent defines the algorithm skeleton, children fill in steps. Strategy is composition-based and swappable at runtime. |
 | **Command** | Encapsulates a *request* to be executed/undone. Strategy encapsulates an *algorithm* selected for a single operation. |
 
-## Code example: payment modes
-
-`payment/PaymentStrategy.java` — strategy interface.
-`payment/CreditCardPayment.java`, `UpiPayment.java`, `WalletPayment.java` — concrete strategies.
-`payment/Checkout.java` — the context that delegates to whatever strategy is supplied.
-`payment/Demo.java` — `main` showing the same checkout running with three different strategies.
